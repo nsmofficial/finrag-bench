@@ -1,0 +1,41 @@
+name: Benchmark (smoke)
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.9.2
+        ports:
+          - 6333:6333
+        options: >-
+          --health-cmd "bash -lc 'cat < /dev/tcp/localhost/6333' || exit 1"
+          --health-interval 30s
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: |
+          pip install -U pip wheel
+          pip install -e ".[dev]"
+
+      - name: Run 50-question smoke benchmark
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          QDRANT_URL: http://localhost:6333
+        run: |
+          finrag bench --suite smoke --strategies bm25,dense_bge,hybrid_rerank --output results/ci.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-results
+          path: results/

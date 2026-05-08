@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(& \"e:\\\\New folder\\\\finrag-bench\\\\.venv\\\\Scripts\\\\python.exe\" -c \"import finrag; from finrag.config import get_settings; from finrag.embeddings.factory import build_embedder; from finrag.generation.pipeline import RAGPipeline; from finrag.llm.factory import build_llm; from finrag.retrieval import ALL_STRATEGIES; from finrag.retrieval.base import RetrievalContext; from finrag.retrieval.factory import build_retriever; from finrag.types import Chunk; from finrag.vectorstore.factory import build_vector_store; print\\('OK', finrag.__version__, 'strategies:', len\\(ALL_STRATEGIES\\)\\)\")"
+    ]
+  }
+}
